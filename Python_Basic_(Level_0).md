@@ -1198,3 +1198,40 @@ class Truck(Transport):
 2 - защищённый по соглашению ```_переменная``` (по соглашению программистов)
 
 3 - преобразование имени атрибута ```__переменная``` если к ней обратиться будет ошибка, но это не полноценная защита
+
+
+## 2.7) Enum
+
+Enum - позволяет создать набор заранее определённых значений (так сказать КОНСТАНТ)
+```
+from enum import Enum
+
+class DeliveryStatus(Enum):
+    WAITING = "Ожидает выдачи"
+    IN_PROGRESS = "Выполняется"
+    SUCCESS = "Успешно"
+    ERROR = "Ошибка"
+```
+
+**Обращение к значениям ENUM**
+
+1) обычный
+```
+print(DeliveryStatus.WAITING) 
+#Вывод:
+DeliveryStatus.WAITING
+```
+
+2) .value - к значению внутри константы
+```
+print(DeliveryStatus.WAITING.value) 
+#Вывод:
+Ожидает выдачи
+```
+
+3) .name - к имени константы
+```
+print(DeliveryStatus.WAITING.name) 
+#Вывод:
+WAITING
+```
